@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "WATER AI Operating Environment"
+version = "1.0.0"
+id = "artifacts/water-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22191
+
+[services.development]
+run = "pnpm --filter @workspace/water-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/water-app", "run", "build" ]
+publicDir = "artifacts/water-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22191"
+BASE_PATH = "/"
